@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Result - <%= student.name %></title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>ResultFlow</h1>
+    <h3>Result for <%= student.name %></h3>
+    <p>Roll Number: <%= student.rollNumber %></p>
+    <table>
+      <tr><th>Subject</th><th>Marks</th></tr>
+      <tr><td>Math</td><td><%= student.marks.math %></td></tr>
+      <tr><td>Science</td><td><%= student.marks.science %></td></tr>
+      <tr><td>English</td><td><%= student.marks.english %></td></tr>
+      <tr><td>History</td><td><%= student.marks.history %></td></tr>
+      <tr><td>Computer</td><td><%= student.marks.computer %></td></tr>
+    </table>
+    <a href="/">Back</a>
+  </div>
+</body>
+</html>

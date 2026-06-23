@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Admin Dashboard</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Admin Dashboard</h1>
+    <a href="/admin/logout">Logout</a>
+
+    <h3>Add Student</h3>
+    <form action="/admin/add" method="POST">
+      <input type="text" name="rollNumber" placeholder="Roll Number" required/>
+      <input type="text" name="name" placeholder="Student Name" required/>
+      <input type="number" name="math" placeholder="Math" required/>
+      <input type="number" name="science" placeholder="Science" required/>
+      <input type="number" name="english" placeholder="English" required/>
+      <input type="number" name="history" placeholder="History" required/>
+      <input type="number" name="computer" placeholder="Computer" required/>
+      <button type="submit">Add Student</button>
+    </form>
+
+    <h3>All Students</h3>
+    <table>
+      <tr>
+        <th>Roll No</th><th>Name</th><th>Math</th>
+        <th>Science</th><th>English</th><th>History</th>
+        <th>Computer</th><th>Action</th>
+      </tr>
+      <% students.forEach(s => { %>
+      <tr>
+        <td><%= s.rollNumber %></td>
+        <td><%= s.name %></td>
+        <td><%= s.marks.math %></td>
+        <td><%= s.marks.science %></td>
+        <td><%= s.marks.english %></td>
+        <td><%= s.marks.history %></td>
+        <td><%= s.marks.computer %></td>
+        <td>
+          <form action="/admin/delete/<%= s._id %>" method="POST">
+            <button type="submit">Delete</button>
+          </form>
+        </td>
+      </tr>
+      <% }) %>
+    </table>
+  </div>
+</body>
+</html>
